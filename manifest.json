@@ -1,0 +1,21 @@
+{
+  "name": "النسب النبوي الشريف",
+  "short_name": "النسب الشريف",
+  "description": "مرجع شامل وموثق للنسب الشريف وأهل البيت والصحابة، يعمل دون إنترنت.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#795548",
+  "theme_color": "#795548",
+  "icons": [
+    {
+      "src": "/images/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

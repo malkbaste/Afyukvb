@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النسبنبوي الشريف - مرجع شامل ومصحح</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#795548">
+
+    <style>
+        /* (*** كود الأنماط (CSS) بالكامل كما هو ***) */
+        /* تطبيق خط أميري على كامل الجسم وتغيير الخلفية */
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #f7f3eb; /* لون خلفية ناعم فاتح */
+            margin: 0; 
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+        }
+        /* تصميم خاص للبطاقات */
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08); 
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+        }
+        /* تصميم الأزرار */
+        .button-primary {
+            background-color: #795548; /* لون بني ترابي */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        .button-primary:hover {
+            background-color: #5d4037;
+        }
+        /* تصميم لعلامات التبويب (Tabs) */
+        .tab-item {
+            cursor: pointer;
+            padding: 0.75rem 1.25rem;
+            transition: all 0.2s;
+            border-radius: 0.5rem;
+            margin: 0 0.25rem;
+            text-align: center;
+            flex-grow: 1; 
+            white-space: nowrap; /* منع انقسام النص في الأزرار */
+        }
+        .tab-item.active {
+            background-color: #fff;
+            color: #795548;
+            border-bottom: 3px solid #795548;
+            font-weight: bold;
+        }
+        .tab-item:not(.active):hover {
+            background-color: #efebe9;
+        }
+        /* تصميم خاص لقائمة الشجرة */
+        .tree-item {
+            background-color: #fff;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border-right: 4px solid #bcaaa4; /* خط بجوار كل جد */
+        }
+        /* تحسين مظهر شريط التمرير على المتصفحات التي تدعمه */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #bcaaa4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: #f7f3eb;
+        }
+    </style>
+</head>
+<body class="w-full min-h-screen">
+
+    <div id="app" class="max-w-4xl mx-auto p-4 md:p-8 bg-white shadow-lg rounded-xl mt-4 mb-4">
+        
+        <header class="text-center mb-10 border-b pb-4">
+            <h1 class="text-3xl font-bold text-[#795548] mb-2">ماذا تعرف عن نبيك؟</h1>
+            <p class="text-gray-500"> محمد ﷺ </p>
+        </header>
+
+        <div class="flex flex-wrap justify-center mb-8 bg-[#efebe9] p-2 rounded-xl">
+            <div id="tab-home" class="tab-item active flex items-center justify-center" data-tab="home">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span class="mr-2 hidden sm:inline">الرئيسية</span>
+            </div>
+            <div id="tab-nasab" class="tab-item flex items-center justify-center" data-tab="nasab">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                <span class="mr-2 hidden sm:inline">شجرة النسب</span>
+            </div>
+            <div id="tab-ahlulbait" class="tab-item flex items-center justify-center" data-tab="ahlulbait">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M12 20.646a4 4 0 100-5.292m0 5.292V21m-4.774-4.292A15.93 15.93 0 0112 18c2.477 0 4.811-.64 6.81-1.76l.24-.127M3 12h18"></path></svg>
+                <span class="mr-2 hidden sm:inline">أهل البيت</span>
+            </div>
+            <div id="tab-sahaba" class="tab-item flex items-center justify-center" data-tab="sahaba">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20v-2m0 2H6m6-12V6a1 1 0 00-1-1H4a1 1 0 00-1 1v2m11-3v6m-3 6h6m-6 0a2 2 0 100-4 2 2 0 000 4zm0 0l-1.5-1.5M10.5 10.5L9 9"></path></svg>
+                <span class="mr-2 hidden sm:inline">الصحابة</span>
+            </div>
+            <div id="tab-quiz" class="tab-item flex items-center justify-center" data-tab="quiz">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M12 16h.01"></path></svg>
+                <span class="mr-2 hidden sm:inline">اختبار</span>
+            </div>
+        </div>
+
+        <div id="content-container">
+            </div>
+
+        <footer class="text-center text-xs text-gray-500 mt-12 pt-4 border-t border-gray-200">
+       إن الله وملائكته يصلون على النبي ياأيهَا الذين آمنوا صلوا عليه وسلموا تسليما 
+            <br>
+         صلوات ربي وسلامه عليه 
+        </footer>
+
+    </div>
+
+    <script>
+        // (*** كود البيانات الأساسية (data) بالكامل كما هو ***)
+        const data = {
+            nasab: [
+                { id: 1, name: "محمد", title: "صلى الله عليه وسلم - خاتم الأنبياء", info: "ولد عام الفيل، وبعث في مكة المكرمة. النسب ثابت وموثق حتى الجد عدنان." },
+                { id: 2, name: "عبد الله", title: "والده", info: "توفي قبل ولادة النبي ﷺ، وهو ابن عبد المطلب." },
+                { id: 3, name: "عبد المطلب", title: "جده - شيبة الحمد", info: "سيد قريش، وهو الذي حفر بئر زمزم، وكفَل النبي ﷺ بعد وفاة أمه." },
+                { id: 4, name: "هاشم", title: "عمرو العُلا", info: "تولى السقاية والرفادة في مكة، وهو من بنى مجد قريش الاقتصادي." },
+                { id: 5, name: "عبد مناف", title: "المغيرة", info: "كان له مكانة مرموقة في مكة، وهو أحد أركان القبيلة القوية." },
+                { id: 6, name: "قصي", title: "زيد - مُجمِّع قريش", info: "هو الذي جمع قريشاً، وتولى مناصب قيادية عديدة (الحجابة والسقاية والرفادة)." },
+                { id: 7, name: "كلاب", title: "جد النبي ﷺ وأمه", info: "الجد الذي يلتقي فيه نسب النبي ﷺ بنسب أمه آمنة بنت وهب." },
+                { id: 8, name: "مرة", title: "", info: "من أجداده المعروفين." },
+                { id: 9, name: "كعب", title: "", info: "يُقال إنه أول من سمى يوم الجمعة بهذا الاسم." },
+                { id: 10, name: "لؤي", title: "", info: "من أجداد النبي ﷺ المعروفين في التسلسل." },
+                { id: 11, name: "غالب", title: "", info: "من أجداد النبي ﷺ المعروفين في التسلسل." },
+                { id: 12, name: "فهر", title: "قريش", info: "إليه يُنسب لقب (قريش) الذي تتفرع منه قبائل مكة، ويعتبر الجد الجامع." },
+                { id: 13, name: "مالك", title: "", info: "من أجداد النبي ﷺ المعروفين في التسلسل." },
+                { id: 14, name: "النضر", title: "", info: "من أجداد النبي ﷺ المعروفين في التسلسل." },
+                { id: 15, name: "كنانة", title: "", info: "من أجداد النبي ﷺ المعروفين في التسلسل." },
+                { id: 16, name: "خزيمة", title: "", info: "من أجداد النبي ﷺ المعروفين في التسلسل." },
+                { id: 17, name: "مدركة", title: "", info: "من أجداد النبي ﷺ المعروفين في التسلسل." },
+                { id: 18, name: "إلياس", title: "", info: "من أجداد النبي ﷺ المعروفين في التسلسل." },
+                { id: 19, name: "مُضَر", title: "", info: "تنتسب إليه القبائل المضرية الكبيرة التي سكنت الحجاز." },
+                { id: 20, name: "نزار", title: "", info: "من أجداد العرب المستعربة." },
+                { id: 21, name: "معد", title: "", info: "من أجداد العرب المستعربة." },
+                { id: 22, name: "عدنان", title: "الجد الجامع", info: "الجد الذي ينتهي إليه النسب الشريف المتفق عليه، وهو من نسل إسماعيل عليه السلام." },
+            ],
+            ahlulbait: [
+                { category: "أمهات المؤمنين", title: "خديجة بنت خويلد", subtitle: "أول زوجاته وسند دعوته", description: "أول من آمنت به من النساء. أم أولاده (القاسم، عبد الله، زينب، رقية، أم كلثوم، فاطمة).", emoji: '💍' },
+                { category: "أمهات المؤمنين", title: "عائشة بنت أبي بكر", subtitle: "الصديقة بنت الصديق وأفقه النساء", description: "أحب زوجاته إليه بعد خديجة. عرفت بالفقه ورواية الحديث، وبها نزل الوحي على النبي ﷺ.", emoji: '💡' },
+                { category: "أمهات المؤمنين", title: "حفصة بنت عمر", subtitle: "ابنة الفاروق وحافظة المصحف", description: "ابنة عمر بن الخطاب رضي الله عنهما. أودع المصحف الشريف بين يديها.", emoji: '📜' },
+                { category: "أمهات المؤمنين", title: "أم سلمة (هند بنت أبي أمية)", subtitle: "صاحبة الرأي السديد", description: "كانت من أوائل المهاجرات، اشتهرت بعقلها الراجح ورأيها السديد.", emoji: '⚖️' },
+                { category: "الأبناء والبنات", title: "فاطمة الزهراء", subtitle: "سيدة نساء العالمين", description: "أصغر بناته وأحبهم إليه، وزوجة علي بن أبي طالب وأم الحسن والحسين. ماتت بعده بستة أشهر.", emoji: '🌹' },
+                { category: "الأبناء والبنات", title: "القاسم وعبد الله (الطاهر)", subtitle: "أبناء النبي ﷺ الذكور", description: "توفيا وهما صغيران في مكة. جميع أبنائه الذكور توفوا في طفولتهم.", emoji: '👶' },
+                { category: "الأبناء والبنات", title: "زينب ورقية وأم كلثوم", subtitle: "بنات النبي ﷺ الأخريات", description: "كلهن أدركن الإسلام وآمن به وهاجرن. تزوجت رقية وأم كلثوم من عثمان بن عفان رضي الله عنه.", emoji: '🌸' },
+                { category: "الأحفاد والأقارب", title: "الحسن والحسين", subtitle: "سيدا شباب أهل الجنة", description: "ابنا فاطمة وعلي، وهما من نسل النبي ﷺ مباشرة، وكان يحبهما حبًا جمًا ويرقيهما.", emoji: '💚' },
+                { category: "الأحفاد والأقارب", title: "علي بن أبي طالب", subtitle: "ابن عمه ورابع الخلفاء", description: "أول من أسلم من الصبيان ورابع الخلفاء الراشدين، وأحد أهل الكساء.", emoji: '🛡️' },
+            ],
+            sahaba: [
+                { category: "الخلفاء الراشدون", title: "أبو بكر الصديق", subtitle: "رفيق الغار وأول الخلفاء", description: "أول من أسلم من الرجال. تولى الخلافة بعد النبي ﷺ. لقب بالصديق لصدقه.", emoji: '🧡' },
+                { category: "الخلفاء الراشدون", title: "عمر بن الخطاب", subtitle: "الفاروق وثاني الخلفاء", description: "عُرف بقوته وعدله، وبإسلامه اشتد عود المسلمين. في عهده توسعت الدولة الإسلامية.", emoji: '⚔️' },
+                { category: "الخلفاء الراشدون", title: "عثمان بن عفان", subtitle: "ذو النورين وثالث الخلفاء", description: "استشهد مظلوماً. جهّز جيش العسرة. جُمع المصحف في عهده على قراءة واحدة.", emoji: '💰' },
+                { category: "الخلفاء الراشدون", title: "علي بن أبي طالب", subtitle: "أبو الحسن والحسين ورابع الخلفاء", description: "ابن عم النبي وزوج ابنته فاطمة. كان زاهداً وفارساً، وأحد العشرة المبشرين بالجنة.", emoji: '🧠' },
+                { category: "عظماء الصحابة", title: "طلحة بن عبيد الله", subtitle: "من العشرة المبشرين بالجنة", description: "سُمي 'الشهيد الحي' لدفاعه المستميت عن النبي ﷺ في غزوة أحد.", emoji: '🏹' },
+                { category: "عظماء الصحابة", title: "الزبير بن العوام", subtitle: "حواري رسول الله", description: "ابن عمة النبي (صفية). كان شجاعاً وفارساً، وأحد أوائل المسلمين.", emoji: '🦅' },
+                { category: "عظماء الصحابة", title: "أبو هريرة", subtitle: "أكثر الصحابة رواية للحديث", description: "صحابي جليل من أهل الصفة، كان أكثر الصحابة حفظاً ورواية للحديث النبوي الشريف.", emoji: '📚' },
+                { category: "عظماء الصحابة", title: "خالد بن الوليد", subtitle: "سيف الله المسلول", description: "قائد عسكري فذّ، لم يُهزم في معركة بعد إسلامه، كان له دور حاسم في الفتوحات.", emoji: '🏆' },
+            ],
+            quiz: [
+                { question: "من هو الجد الذي يلتقي فيه نسب النبي ﷺ بنسب أمه آمنة بنت وهب؟", options: ["قصي", "كلاب", "هاشم", "عبد مناف"], answer: "كلاب" },
+                { question: "من هو أول من تولى السقاية والرفادة من أجداد النبي ﷺ؟", options: ["قصي", "عبد مناف", "هاشم", "عبد المطلب"], answer: "هاشم" },
+                { question: "من هو الجد الذي ينسب إليه لقب (قريش)؟", options: ["كنانة", "مالك", "فهر", "النضر"], answer: "فهر" },
+                { question: "من هو الجد الذي ينتهي إليه النسب الشريف المتفق عليه؟", options: ["إبراهيم", "مضر", "عدنان", "معد"], answer: "عدنان" },
+                { question: "من هو الجد الذي سُمي يوم الجمعة بهذا الاسم؟", options: ["لؤي", "كعب", "مرة", "عبد مناف"], answer: "كعب" },
+                { question: "من من بناته ﷺ تزوجها عثمان بن عفان رضي الله عنه؟", options: ["فاطمة ورقية", "زينب وأم كلثوم", "رقية وأم كلثوم", "فاطمة وأم كلثوم"], answer: "رقية وأم كلثوم" },
+            ]
+        };
+
+        // دالة تسجيل Service Worker مُعدّلة
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                // التسجيل الآن يشير إلى ملف خارجي اسمه serviceWorker.js
+                navigator.serviceWorker.register('serviceWorker.js', { scope: './' })
+                    .then(registration => {
+                        console.log('Service Worker registered successfully with scope: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.error('Service Worker registration failed: ', error);
+                    });
+            } else {
+                console.warn('Service Worker is not supported in this browser.');
+            }
+        }
+
+        // (*** باقي دوال عرض المحتوى (renderHome, renderNasab, إلخ) بالكامل كما هي ***)
+
+        let currentTab = 'home';
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        function renderHome() {
+            const content = `
+                <div class="text-center p-8 bg-[#fffcf5] rounded-xl mb-10 border border-gray-100">
+                    <div class="text-5xl mb-4">📖</div>
+                    <h2 class="text-4xl font-extrabold text-[#795548] mb-4">اللهم صل على محمد وآل محمد</h2>
+                    <p class="text-gray-700 text-lg leading-loose">
+                        تطبيقك المرجعي الشامل لمعرفة النسب الشريف بالتفصيل، من محمد ﷺ حتى الجد الجامع عدنان.
+                        استعرض عظمة أهل البيت الكرام، وعظماء الصحابة رضوان الله عليهم أجمعين.
+                    </p>
+                    <p class="text-xs text-gray-500 mt-4">
+                        (هذا التطبيق يدعم خاصية التثبيت والعمل دون اتصال بالإنترنت)
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="text-4xl mb-3 text-yellow-600">🌳</div>
+                        <h3 class="text-xl font-bold text-[#795548] mb-2">شجرة النسب الشريف</h3>
+                        <p class="text-gray-600 mb-4 text-sm">تفصيل الروابط حتى عدنان (22 اسماً).</p>
+                        <button class="button-primary" onclick="changeTab('nasab')">اكتشف شجرة النسب</button>
+                    </div>
+
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="text-4xl mb-3 text-red-600">🕌</div>
+                        <h3 class="text-xl font-bold text-[#795548] mb-2">أهل البيت الكرام</h3>
+                        <p class="text-gray-600 mb-4 text-sm">أمهات المؤمنين، الأبناء والبنات، والأحفاد.</p>
+                        <button class="button-primary" onclick="changeTab('ahlulbait')">تعرف على أهل البيت</button>
+                    </div>
+
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="text-4xl mb-3 text-blue-600">🤝</div>
+                        <h3 class="text-xl font-bold text-[#795548] mb-2">الصحابة الكرام</h3>
+                        <p class="text-gray-600 mb-4 text-sm">الخلفاء الراشدون وعظماء الصحابة الآخرين.</p>
+                        <button class="button-primary" onclick="changeTab('sahaba')">اقرأ عن الصحابة</button>
+                    </div>
+
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="text-4xl mb-3 text-green-600">❓</div>
+                        <h3 class="text-xl font-bold text-[#795548] mb-2">اختبر معرفتك</h3>
+                        <p class="text-gray-600 mb-4 text-sm">أسئلة متنوعة لترسيخ المعلومات وحفظها.</p>
+                        <button class="button-primary" onclick="changeTab('quiz')">ابدأ الاختبار</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('content-container').innerHTML = content;
+        }
+        
+        function renderNasab() {
+            const listItems = data.nasab.map((item, index) => {
+                const isProphet = index === 0;
+                const nameClass = isProphet ? 'text-2xl font-extrabold text-red-600' : 'text-lg font-bold text-[#795548]';
+                
+                const titleText = item.title ? ` - ${item.title}` : '';
+                const infoText = item.info ? item.info : 'لا تتوفر سيرة مفصلة لهذا الجد في المصادر المعتمدة.';
+
+                return `
+                    <div class="tree-item flex items-start p-4 md:p-6">
+                        <div class="w-8 h-8 flex-shrink-0 ${isProphet ? 'bg-red-600' : 'bg-[#795548]'} text-white rounded-full flex items-center justify-center text-sm font-bold ml-4 mt-1">
+                            ${item.id}
+                        </div>
+                        <div>
+                            <h4 class="${nameClass}">${item.name}${titleText}</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">${infoText}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const content = `
+                <h2 class="text-2xl font-bold text-[#795548] mb-6 border-b pb-2">شجرة النسب الشريف الموثق (22 اسماً)</h2>
+                <div class="space-y-3">${listItems}</div>
+
+                <div class="mt-8 p-6 bg-[#fffcf5] rounded-xl border border-gray-200">
+                    <h3 class="text-xl font-bold text-[#795548] mb-2">مبدأ المصداقية في التسلسل</h3>
+                    <p class="text-sm text-gray-700 leading-loose">
+                        تم تثبيت الأسماء في هذا التسلسل (محمد ﷺ حتى عدنان) بناءً على الإجماع في كتب السيرة. وتم الاقتصار على الألقاب والسير الموثقة لكل جد، وحُذفت المعلومات غير المؤكدة ضماناً للمصداقية والدقة.
+                    </p>
+                </div>
+            `;
+            document.getElementById('content-container').innerHTML = content;
+        }
+
+        function renderAhlulbait() {
+            const categories = {};
+            data.ahlulbait.forEach(item => {
+                if (!categories[item.category]) {
+                    categories[item.category] = [];
+                }
+                categories[item.category].push(item);
+            });
+
+            let content = '<h2 class="text-2xl font-bold text-[#795548] mb-6 border-b pb-2">أهل البيت الكرام (أمهات، أبناء، أحفاد)</h2>';
+
+            for (const category in categories) {
+                content += `<h3 class="text-xl font-bold text-[#795548] mt-6 mb-4 p-2 bg-[#efebe9] rounded-lg">${category}</h3>`;
+                const listItems = categories[category].map(item => `
+                    <div class="card bg-white p-5 rounded-xl border border-gray-100 flex flex-col justify-between">
+                        <div class="text-4xl mb-3">${item.emoji}</div>
+                        <h3 class="text-xl font-bold text-[#795548] mb-1">${item.title}</h3>
+                        <p class="text-sm text-gray-500 mb-3">${item.subtitle}</p>
+                        <p class="text-sm text-gray-700 leading-relaxed">${item.description}</p>
+                    </div>
+                `).join('');
+                content += `<div class="grid md:grid-cols-2 gap-6">${listItems}</div>`;
+            }
+
+            document.getElementById('content-container').innerHTML = content;
+        }
+
+        function renderSahaba() {
+            const categories = {};
+            data.sahaba.forEach(item => {
+                if (!categories[item.category]) {
+                    categories[item.category] = [];
+                }
+                categories[item.category].push(item);
+            });
+
+            let content = '<h2 class="text-2xl font-bold text-[#795548] mb-6 border-b pb-2">عظماء الصحابة الكرام</h2>';
+
+            for (const category in categories) {
+                content += `<h3 class="text-xl font-bold text-[#795548] mt-6 mb-4 p-2 bg-[#efebe9] rounded-lg">${category}</h3>`;
+                const listItems = categories[category].map(item => `
+                    <div class="card bg-white p-5 rounded-xl border border-gray-100 flex flex-col justify-between">
+                        <div class="text-4xl mb-3">${item.emoji}</div>
+                        <h3 class="text-xl font-bold text-[#795548] mb-1">${item.title}</h3>
+                        <p class="text-sm text-gray-500 mb-3">${item.subtitle}</p>
+                        <p class="text-sm text-gray-700 leading-relaxed">${item.description}</p>
+                    </div>
+                `).join('');
+                content += `<div class="grid md:grid-cols-2 gap-6">${listItems}</div>`;
+            }
+            
+            document.getElementById('content-container').innerHTML = content;
+        }
+
+        function renderQuiz() {
+            const currentQuestion = data.quiz[currentQuizIndex];
+            if (!currentQuestion) {
+                // نهاية الاختبار
+                const content = `
+                    <div class="text-center p-10 bg-[#fffcf5] rounded-xl">
+                        <div class="text-6xl mb-4">🏆</div>
+                        <h2 class="text-3xl font-bold text-[#795548] mb-4">انتهى الاختبار!</h2>
+                        <p class="text-xl text-gray-700 mb-6">لقد حصلت على <span class="text-2xl font-extrabold text-green-600">${quizScore}</span> من أصل <span class="text-2xl font-extrabold">${data.quiz.length}</span></p>
+                        <button class="button-primary" onclick="resetQuiz()">ابدأ من جديد</button>
+                        <button class="button-primary mr-3" onclick="changeTab('home')">العودة للرئيسية</button>
+                    </div>
+                `;
+                document.getElementById('content-container').innerHTML = content;
+                return;
+            }
+
+            const optionsHtml = currentQuestion.options.map((option) => `
+                <div class="card p-4 rounded-lg bg-white cursor-pointer hover:bg-gray-50 option-item" 
+                     onclick="checkAnswer('${option}', this)">
+                    <span class="font-medium text-gray-700">${option}</span>
+                </div>
+            `).join('');
+
+            const content = `
+                <h2 class="text-2xl font-bold text-[#795548] mb-6 border-b pb-2">اختبر معرفتك - السؤال ${currentQuizIndex + 1} من ${data.quiz.length}</h2>
+                
+                <div class="p-6 bg-[#efebe9] rounded-xl mb-6">
+                    <p class="text-lg font-bold text-gray-800">${currentQuestion.question}</p>
+                </div>
+
+                <div id="options-list" class="space-y-4">
+                    ${optionsHtml}
+                </div>
+
+                <div id="quiz-feedback" class="mt-6 p-4 rounded-xl text-center hidden"></div>
+                <div class="mt-6 text-center">
+                    <button id="next-button" class="button-primary hidden" onclick="nextQuestion()">السؤال التالي</button>
+                </div>
+            `;
+            document.getElementById('content-container').innerHTML = content;
+        }
+
+        function checkAnswer(selectedOption, element) {
+            const currentQuestion = data.quiz[currentQuizIndex];
+            const isCorrect = selectedOption === currentQuestion.answer;
+            const optionsList = document.getElementById('options-list');
+            const feedback = document.getElementById('quiz-feedback');
+            const nextButton = document.getElementById('next-button');
+
+            Array.from(optionsList.children).forEach(child => {
+                child.onclick = null;
+                child.classList.remove('hover:bg-gray-50', 'cursor-pointer');
+            });
+
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                quizScore++;
+                element.classList.add('bg-green-100', 'border-green-500', 'border-2');
+                feedback.classList.remove('bg-red-100', 'text-red-700');
+                feedback.classList.add('bg-green-100', 'text-green-700');
+                feedback.innerHTML = 'إجابة صحيحة! أحسنت.';
+            } else {
+                element.classList.add('bg-red-100', 'border-red-500', 'border-2');
+                Array.from(optionsList.children).forEach(child => {
+                    if (child.innerText.trim() === currentQuestion.answer) {
+                        child.classList.add('bg-green-200', 'border-green-600', 'border-2');
+                    }
+                });
+                feedback.classList.remove('bg-green-100', 'text-green-700');
+                feedback.classList.add('bg-red-100', 'text-red-700');
+                feedback.innerHTML = `إجابة خاطئة. الإجابة الصحيحة هي: ${currentQuestion.answer}`;
+            }
+            
+            nextButton.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
+
+
+        function changeTab(tabName) {
+            currentTab = tabName;
+            
+            document.querySelectorAll('.tab-item').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            switch (tabName) {
+                case 'home':
+                    renderHome();
+                    break;
+                case 'nasab':
+                    renderNasab();
+                    break;
+                case 'ahlulbait':
+                    renderAhlulbait();
+                    break;
+                case 'sahaba':
+                    renderSahaba();
+                    break;
+                case 'quiz':
+                    renderQuiz();
+                    break;
+                default:
+                    renderHome();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // تسجيل العامل الآن يدعو الدالة البسيطة التي تشير إلى الملف الخارجي
+            registerServiceWorker();
+
+            document.querySelectorAll('.tab-item').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    const tabName = e.currentTarget.getAttribute('data-tab');
+                    changeTab(tabName);
+                });
+            });
+
+            changeTab('home');
+        });
+    </script>
+
+</body>
+</html>
